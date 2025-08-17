@@ -2,7 +2,8 @@
 
 import cv2
 from deepface import DeepFace
-from core import config
+import config
+import pprint
 
 class FaceEmbedder:
     def __init__(self):
@@ -33,3 +34,28 @@ class FaceEmbedder:
             # This can happen if no face is detected or other image issues
             print(f"Could not process image {image_path}: {e}")
             return []
+
+if __name__ == "__main__":
+    # Example usage & test harness
+    test_images = [
+        "C:\\Users\\ADMIN\\Dev\\kailas\\face-search-system\\data\\collection_images\\Abhin_1_front_face.jpg",       # Single face
+        "C:\\Users\\ADMIN\\Dev\\kailas\\face-search-system\\data\\collection_images\\Achan_achama_amma.jpg", # Multiple faces
+        "C:\\Users\\ADMIN\\Dev\\kailas\\face-search-system\\data\\collection_images\\No_Face_Image.jpg",        # No face
+    ]
+
+    embedder = FaceEmbedder()
+
+    for img_path in test_images:
+        print("=" * 80)
+        print(f"Testing image: {img_path}")
+        embeddings = embedder.get_embeddings(img_path)
+
+        if not embeddings:
+            print("No embeddings returned.")
+        else:
+            print(f"Found {len(embeddings)} embedding(s).")
+
+            # Show structure of first embedding
+            print("Sample embedding (first 10 values):")
+            pprint.pprint(embeddings[0][:10])  # just show first 10 numbers for readability
+            print(f"Embedding length: {len(embeddings[0])}")
